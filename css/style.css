@@ -844,6 +844,8 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1.06);
 }
 
 .profile-replace-note {
@@ -1031,7 +1033,7 @@ ol {
    -------------------------------------------------------------------------- */
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
@@ -2212,7 +2214,8 @@ textarea.form-control {
   .hero-grid,
   .about-grid,
   .skills-layout,
-  .contact-grid {
+  .contact-grid,
+  .education-grid {
     grid-template-columns: 1fr;
   }
 

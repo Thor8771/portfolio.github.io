@@ -10,8 +10,8 @@
    Update URLs, certificate file paths, and EmailJS public credentials here.
    ========================================================================== */
 const PORTFOLIO_CONFIG = {
-  // Replace '' with your actual GitHub profile URL (e.g. 'https://github.com/your-username')
-  githubProfileUrl: '',
+  // GitHub profile URL (from resume)
+  githubProfileUrl: 'https://github.com/shubhamquantum',
 
   // Preferred resume path (checks primary path, then root assets fallback)
   resumePaths: [
@@ -124,6 +124,24 @@ const SKILLS_DATA = {
       'Understanding relational tables, structured queries, filtering, and organizing tabular datasets cleanly.',
     usage:
       'Practiced during BCA coursework, database projects, and ongoing data analytics skill development.'
+  },
+  'e-office': {
+    title: 'e-Office',
+    category: 'Data Management & Office Tools',
+    level: 'Working Knowledge',
+    description:
+      'Digital file tracking, electronic document movement, and official correspondence workflows.',
+    usage:
+      'Used in daily digital file and record management at NHAI (PIU Gandhidham).'
+  },
+  'ms-powerpoint': {
+    title: 'Microsoft PowerPoint',
+    category: 'Data Management & Office Tools',
+    level: 'Working Knowledge',
+    description:
+      'Preparing clear structured slide decks, operational summaries, and visual presentations.',
+    usage:
+      'Used for academic presentations and administrative/MIS summary briefings.'
   },
 
   // SAP & ERP
@@ -255,6 +273,24 @@ const SKILLS_DATA = {
     usage:
       'Applied in the Banking Management System project and ongoing analytics practice.'
   },
+  'c-programming': {
+    title: 'C Programming',
+    category: 'Programming & Analytics',
+    level: 'Basic',
+    description:
+      'Core procedural programming fundamentals including pointers, arrays, functions, and structured problem solving.',
+    usage:
+      'Studied during BCA coursework as a foundation for system programming and logic building.'
+  },
+  'data-structures': {
+    title: 'Data Structures',
+    category: 'Programming & Analytics',
+    level: 'Basic',
+    description:
+      'Understanding arrays, linked lists, stacks, queues, trees, and algorithmic problem solving.',
+    usage:
+      'Studied during BCA computer science curriculum for structured application design.'
+  },
 
   // AI & Productivity Tools
   chatgpt: {
@@ -380,15 +416,15 @@ const SKILLS_DATA = {
 
 const PROJECTS_DATA = {
   insurance: {
-    title: 'Insurance Cost Prediction',
+    title: 'Insurance Cost Prediction Using Linear Regression',
     category: 'Data & ML',
     image: 'assets/images/project-insurance.jpg',
     description:
-      'A machine learning project focused on predicting insurance costs using relevant input features and data analysis techniques.',
+      'A machine learning project to estimate insurance costs using customer attributes such as age, gender, BMI, dependents, smoking habits, and region.',
     highlights: [
-      'Data exploration, cleaning, and feature inspection using Pandas.',
-      'Supervised regression workflow built with Scikit-learn.',
-      'Focused on understanding how input variables influence predicted insurance charges.'
+      'Data exploration, preprocessing, and feature inspection using Pandas.',
+      'Linear regression modeling workflow built with Scikit-learn.',
+      'Analyzed factors affecting insurance charges to predict medical insurance costs.'
     ],
     technologies: ['Python', 'Machine Learning', 'Data Analysis', 'Pandas', 'Scikit-learn'],
     repoKey: 'insurance'
