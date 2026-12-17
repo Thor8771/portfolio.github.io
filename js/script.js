@@ -62,6 +62,14 @@ const PORTFOLIO_CONFIG = {
       date: '[Completion Date — Editable]',
       file: '',
       expectedFilename: 'assets/certificates/cyber-security-certificate.pdf'
+    },
+    'wix-website': {
+      title: 'Develop a Company Website with Wix',
+      issuer: 'Coursera Project Network (Coursera)',
+      date: 'June 6, 2023',
+      verifyUrl: 'https://coursera.org/verify/UJUYKWU6TBPR',
+      file: '',
+      expectedFilename: 'assets/certificates/coursera-wix-website.pdf'
     }
   }
 };
@@ -903,6 +911,10 @@ function initModals() {
       const cert = PORTFOLIO_CONFIG.certificates[key];
       if (!cert) return;
 
+      const verifyBtnHtml = cert.verifyUrl
+        ? `<a href="${escapeHtml(cert.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Verify Certificate Online</a>`
+        : '';
+
       if (cert.file) {
         const isPdf = cert.file.toLowerCase().endsWith('.pdf');
         const previewHtml = isPdf
@@ -915,7 +927,10 @@ function initModals() {
           ${previewHtml}
           <p><strong>Issuing Organization:</strong> ${escapeHtml(cert.issuer)}</p>
           <p><strong>Completion Date:</strong> ${escapeHtml(cert.date)}</p>
-          <a href="${escapeHtml(cert.file)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open Certificate File</a>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="${escapeHtml(cert.file)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open Certificate File</a>
+            ${verifyBtnHtml}
+          </div>
           `
         );
       } else {
@@ -924,15 +939,16 @@ function initModals() {
           `
           <div class="modal-placeholder-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-            <p style="margin-bottom:8px;"><strong>Certificate Preview Slot Ready</strong></p>
+            <p style="margin-bottom:8px;"><strong>${cert.verifyUrl ? 'Verified Credential Available Online' : 'Certificate Preview Slot Ready'}</strong></p>
             <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
-              No certificate PDF or image has been attached yet.
+              No local certificate PDF or image has been attached yet.
             </p>
           </div>
           <p><strong>Issuing Organization:</strong> ${escapeHtml(cert.issuer)}</p>
           <p><strong>Completion Date:</strong> ${escapeHtml(cert.date)}</p>
+          ${verifyBtnHtml ? `<div style="margin-bottom:14px;">${verifyBtnHtml}</div>` : ''}
           <p style="font-size:0.9rem; color:var(--text-muted);">
-            <strong>How to attach your certificate:</strong><br />
+            <strong>How to attach your local certificate file:</strong><br />
             1. Place your certificate PDF or image inside <code>assets/certificates/</code> (for example: <code>${escapeHtml(cert.expectedFilename)}</code>).<br />
             2. Set <code>PORTFOLIO_CONFIG.certificates['${escapeHtml(key)}'].file</code> in <code>js/script.js</code> to that file path.
           </p>
