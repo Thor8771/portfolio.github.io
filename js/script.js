@@ -1166,24 +1166,30 @@ function initContactForm() {
           user_id: publicKey,
           template_params: {
             from_name: fullName,
+            name: fullName,
             reply_to: email,
+            email,
             subject,
+            title: subject,
             message
           }
         })
       });
 
       if (!response.ok) {
-        throw new Error(`EmailJS request failed with status ${response.status}`);
+        const errorDetail = (await response.text()).trim();
+        throw new Error(errorDetail ? `${response.status}: ${errorDetail}` : `HTTP ${response.status}`);
       }
 
       form.reset();
       setStatus('success', 'Thank you! Your message has been sent successfully.');
       showToast('Message sent successfully');
-    } catch (_) {
+    } catch (err) {
+      const reason = err && err.message ? escapeHtml(err.message) : 'Network error';
+      const mailtoHref = `mailto:shubhamsumahi2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${fullName} (${email})\n\n${message}`)}`;
       setStatus(
         'error',
-        'Unable to send message right now. Please try again later or email directly at <a href="mailto:shubhamsumahi2004@gmail.com" style="text-decoration:underline;">shubhamsumahi2004@gmail.com</a>.'
+        `Unable to send message right now (${reason}). Please try again later or <a href="${mailtoHref}" style="text-decoration:underline; font-weight:600;">email directly at shubhamsumahi2004@gmail.com</a>.`
       );
     } finally {
       submitBtn.disabled = false;
