@@ -569,7 +569,20 @@ function initNavigation() {
   }
 
   navLinks.forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      setMenuOpen(false);
+      if (targetId && targetId.startsWith('#')) {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', targetId);
+          }
+        }
+      }
+    });
   });
 
   document.addEventListener('keydown', (e) => {
