@@ -77,11 +77,12 @@ const PORTFOLIO_CONFIG = {
       expectedFilename: 'assets/certificates/coursera-wix-website.pdf'
     },
     'cyber-security': {
-      title: 'Cyber Security Programme Certificate',
-      issuer: '[Issuing Organization — Editable]',
-      date: '[Completion Date — Editable]',
-      file: '',
-      expectedFilename: 'assets/certificates/cyber-security-certificate.pdf'
+      title: 'Cyber Security Awareness Programme',
+      issuer: 'NIELIT Gorakhpur (MeitY, Govt. of India)',
+      date: 'January 15 – 19, 2024 (Issued March 1, 2024)',
+      credentialId: 'NIELIT/GKP/CSAP/2024/000001856',
+      file: 'assets/certificates/nielit-cyber-security.pdf',
+      expectedFilename: 'assets/certificates/nielit-cyber-security.pdf'
     }
   }
 };
