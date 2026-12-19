@@ -19,13 +19,6 @@ const PORTFOLIO_CONFIG = {
     'assets/Shubham_Kushwaha_Resume.pdf'
   ],
 
-  // Replace '' with actual GitHub repository URLs when available
-  projectRepos: {
-    insurance: '',
-    banking: '',
-    chatbot: ''
-  },
-
   // EmailJS Public Configuration (safe for frontend; never put private/secret keys here)
   emailjs: {
     serviceId: 'service_9u2hiwd',
@@ -172,11 +165,11 @@ const SKILLS_DATA = {
   'e-office': {
     title: 'e-Office',
     category: 'Data Management & Office Tools',
-    level: 'Working Knowledge',
+    level: 'Learning',
     description:
-      'Digital file tracking, electronic document movement, and official correspondence workflows.',
+      'Learning digital file tracking, electronic document movement, and official correspondence workflows.',
     usage:
-      'Used in daily digital file and record management at NHAI (PIU Gandhidham).'
+      'Currently learning e-Office workflows for digital file and record management at NHAI (PIU Gandhidham).'
   },
   'ms-powerpoint': {
     title: 'Microsoft PowerPoint',
@@ -452,8 +445,7 @@ const PROJECTS_DATA = {
       'Linear regression modeling workflow built with Scikit-learn.',
       'Analyzed factors affecting insurance charges to predict medical insurance costs.'
     ],
-    technologies: ['Python', 'Machine Learning', 'Data Analysis', 'Pandas', 'Scikit-learn'],
-    repoKey: 'insurance'
+    technologies: ['Python', 'Machine Learning', 'Data Analysis', 'Pandas', 'Scikit-learn']
   },
   banking: {
     title: 'Banking Management System',
@@ -466,8 +458,7 @@ const PROJECTS_DATA = {
       'Core banking operations backed by relational SQL tables.',
       'Built to practice Java application logic alongside database management.'
     ],
-    technologies: ['Java', 'SQL', 'Database Management'],
-    repoKey: 'banking'
+    technologies: ['Java', 'SQL', 'Database Management']
   },
   chatbot: {
     title: 'Lead Generation Chatbot',
@@ -478,10 +469,9 @@ const PROJECTS_DATA = {
     highlights: [
       'Conversational prompt flow for capturing visitor inquiries and contact details.',
       'Designed around structured information gathering and user engagement.',
-      'Implementation stack kept flexible/editable (Python or JavaScript).'
+      'Implementation stack kept flexible (Python or JavaScript).'
     ],
-    technologies: ['Python / JavaScript', 'AI Concepts', 'Chatbot Development'],
-    repoKey: 'chatbot'
+    technologies: ['Python / JavaScript', 'AI Concepts', 'Chatbot Development']
   }
 };
 
@@ -905,21 +895,12 @@ function initModals() {
       const project = PROJECTS_DATA[key];
       if (!project) return;
 
-      const repoUrl = PORTFOLIO_CONFIG.projectRepos[project.repoKey];
       const tagsHtml = project.technologies
         .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
         .join('');
       const highlightsHtml = project.highlights
         .map((h) => `<li style="margin-bottom:6px;">&bull; ${escapeHtml(h)}</li>`)
         .join('');
-
-      const profileLink = PORTFOLIO_CONFIG.githubProfileUrl || 'https://github.com/shubhamquantum';
-      const repoSection = repoUrl
-        ? `<a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open GitHub Repository</a>`
-        : `<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-            <a href="${escapeHtml(profileLink)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Visit GitHub Profile</a>
-            <a href="#contact" class="btn btn--secondary btn--sm" onclick="document.getElementById('modal-close-btn').click()">Request Walkthrough</a>
-          </div>`;
 
       openModal(
         project.title,
@@ -932,8 +913,7 @@ function initModals() {
         <ul style="color:var(--text-secondary); margin-bottom:16px; padding-left:4px;">
           ${highlightsHtml}
         </ul>
-        <div class="project-tags" style="margin-bottom:14px;">${tagsHtml}</div>
-        ${repoSection}
+        <div class="project-tags" style="margin-bottom:0;">${tagsHtml}</div>
         `
       );
     });
@@ -1061,60 +1041,14 @@ function initResumeDownload() {
 }
 
 /* ==========================================================================
-   12. EDITABLE PLACEHOLDER HANDLERS (GITHUB PROFILE & PROJECT REPOS)
+   12. GITHUB PROFILE LINK HANDLER
    ========================================================================== */
 function initPlaceholders() {
-  // GitHub profile links
+  if (!PORTFOLIO_CONFIG.githubProfileUrl) return;
   document.querySelectorAll('[data-github-link]').forEach((link) => {
-    if (PORTFOLIO_CONFIG.githubProfileUrl) {
-      link.setAttribute('href', PORTFOLIO_CONFIG.githubProfileUrl);
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
-      if (link.textContent.includes('Editable GitHub Profile Placeholder')) {
-        link.textContent = PORTFOLIO_CONFIG.githubProfileUrl;
-      }
-    } else {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal(
-          'GitHub Profile Placeholder',
-          `
-          <p>No GitHub profile URL has been configured yet.</p>
-          <p>
-            To connect your GitHub profile across the hero and contact sections, open <code>js/script.js</code> and update:
-          </p>
-          <p><code>PORTFOLIO_CONFIG.githubProfileUrl = 'https://github.com/your-username';</code></p>
-          `
-        );
-      });
-    }
-  });
-
-  // Project GitHub repository buttons
-  document.querySelectorAll('[data-project-repo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.projectRepo;
-      const project = PROJECTS_DATA[key];
-      const url = PORTFOLIO_CONFIG.projectRepos[key];
-      if (url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else {
-        const profileLink = PORTFOLIO_CONFIG.githubProfileUrl || 'https://github.com/shubhamquantum';
-        openModal(
-          project ? `${project.title} — Source Code` : 'Source Code',
-          `
-          <p>The public GitHub repository for this project is currently being prepared for release.</p>
-          <p style="color:var(--text-muted);">
-            You can visit my GitHub profile or reach out through the contact form for a code walkthrough or project details.
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-            <a href="${escapeHtml(profileLink)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Visit GitHub Profile</a>
-            <a href="#contact" class="btn btn--outline btn--sm" onclick="document.getElementById('modal-close-btn').click()">Contact Me</a>
-          </div>
-          `
-        );
-      }
-    });
+    link.setAttribute('href', PORTFOLIO_CONFIG.githubProfileUrl);
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer');
   });
 }
 
