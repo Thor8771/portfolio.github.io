@@ -432,18 +432,73 @@
         ctx.restore();
       });
 
-      // Right Profile Portrait Frame
+      // Right Profile Portrait Frame with Radial Glow, Purple Neon Border, Ken Burns Zoom & Sparkle
       const imgP = easeOutCubic(segment(t, 250, 1250));
       const fx = 1280;
       const fy = 210 + (1 - imgP) * 40;
-      drawGlassCard(fx, fy, 500, 610, a * imgP, 'rgba(34, 211, 238, 0.45)');
+
+      // Soft Purple Radial Glow behind card
+      ctx.save();
+      ctx.globalAlpha = a * imgP;
+      const rg = ctx.createRadialGradient(fx + 250, fy + 290, 40, fx + 250, fy + 290, 390);
+      rg.addColorStop(0, 'rgba(168, 85, 247, 0.45)');
+      rg.addColorStop(0.55, 'rgba(139, 92, 246, 0.18)');
+      rg.addColorStop(1, 'rgba(139, 92, 246, 0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(fx - 150, fy - 120, 800, 840);
+      ctx.restore();
+
+      // Purple Neon Border Outer Glow
+      ctx.save();
+      ctx.shadowColor = 'rgba(168, 85, 247, 0.72)';
+      ctx.shadowBlur = 32;
+      drawGlassCard(fx, fy, 500, 610, a * imgP, 'rgba(192, 132, 252, 0.85)');
+      ctx.restore();
 
       if (images.profile) {
+        const zoom = 1 + 0.08 * clamp(t / 4800); // Slow Ken Burns zoom-in over ~5s
+        const boxX = fx + 28;
+        const boxY = fy + 28;
+        const boxSize = 444;
+        const drawSize = boxSize * zoom;
+        const offsetX = (drawSize - boxSize) / 2;
+        const offsetY = (drawSize - boxSize) * 0.25;
+
         ctx.save();
         ctx.globalAlpha = a * imgP;
-        roundRect(fx + 28, fy + 28, 444, 444, 20);
+        roundRect(boxX, boxY, boxSize, boxSize, 20);
         ctx.clip();
-        ctx.drawImage(images.profile, fx + 28, fy + 28, 444, 444);
+        ctx.drawImage(images.profile, boxX - offsetX, boxY - offsetY, drawSize, drawSize);
+        ctx.restore();
+
+        // Subtle neon outline + Bottom-right Sparkle Twinkle
+        ctx.save();
+        ctx.globalAlpha = a * imgP;
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.6)';
+        ctx.lineWidth = 2;
+        roundRect(boxX, boxY, boxSize, boxSize, 20);
+        ctx.stroke();
+
+        const sx = boxX + boxSize - 26;
+        const sy = boxY + boxSize - 26;
+        const pulse = 0.75 + 0.35 * Math.sin(t * 0.0045);
+        ctx.translate(sx, sy);
+        ctx.rotate(t * 0.0008);
+        ctx.scale(pulse, pulse);
+        ctx.shadowColor = 'rgba(192, 132, 252, 0.95)';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#f5d0fe';
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(3.5, -3.5);
+        ctx.lineTo(14, 0);
+        ctx.lineTo(3.5, 3.5);
+        ctx.lineTo(0, 14);
+        ctx.lineTo(-3.5, 3.5);
+        ctx.lineTo(-14, 0);
+        ctx.lineTo(-3.5, -3.5);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       }
 
