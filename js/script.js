@@ -33,7 +33,7 @@ const PORTFOLIO_CONFIG = {
     publicKey: 'YOUR_EMAILJS_PUBLIC_KEY'
   },
 
-  // Certificate Preview Data
+  // Certificate Preview Data (all entries use JPG previewImage for 100% cross-browser compatibility)
   certificates: {
     java: {
       title: 'Java Programming Certificate',
@@ -49,6 +49,7 @@ const PORTFOLIO_CONFIG = {
       issuer: 'Sololearn',
       date: 'January 3, 2023',
       credentialId: 'CT-QPO4IIPI',
+      previewImage: 'assets/certificates/sololearn-python.jpg',
       file: 'assets/certificates/sololearn-python.pdf',
       expectedFilename: 'assets/certificates/sololearn-python.pdf'
     },
@@ -57,6 +58,7 @@ const PORTFOLIO_CONFIG = {
       issuer: 'Google / Coursera',
       date: 'February 15, 2023',
       verifyUrl: 'https://coursera.org/verify/V4HYGBVNJQ5H',
+      previewImage: 'assets/certificates/coursera-google-python.jpg',
       file: 'assets/certificates/coursera-google-python.pdf',
       expectedFilename: 'assets/certificates/coursera-google-python.pdf'
     },
@@ -65,6 +67,7 @@ const PORTFOLIO_CONFIG = {
       issuer: 'HackerRank',
       date: 'January 3, 2023',
       credentialId: '833FFA1D6E3A',
+      previewImage: 'assets/certificates/hackerrank-python-basic.jpg',
       file: 'assets/certificates/hackerrank-python-basic.jpg',
       expectedFilename: 'assets/certificates/hackerrank-python-basic.jpg'
     },
@@ -73,7 +76,8 @@ const PORTFOLIO_CONFIG = {
       issuer: 'Coursera Project Network (Coursera)',
       date: 'June 6, 2023',
       verifyUrl: 'https://coursera.org/verify/UJUYKWU6TBPR',
-      file: '',
+      previewImage: 'assets/certificates/coursera-wix-website.jpg',
+      file: 'assets/certificates/coursera-wix-website.pdf',
       expectedFilename: 'assets/certificates/coursera-wix-website.pdf'
     },
     'cyber-security': {
@@ -81,8 +85,18 @@ const PORTFOLIO_CONFIG = {
       issuer: 'NIELIT Gorakhpur (MeitY, Govt. of India)',
       date: 'January 15 – 19, 2024 (Issued March 1, 2024)',
       credentialId: 'NIELIT/GKP/CSAP/2024/000001856',
+      previewImage: 'assets/certificates/nielit-cyber-security.jpg',
       file: 'assets/certificates/nielit-cyber-security.pdf',
       expectedFilename: 'assets/certificates/nielit-cyber-security.pdf'
+    },
+    'cranes-internship': {
+      title: 'Certificate of Internship — Data Science with AI & ML',
+      issuer: 'Cranes Varsity (Bengaluru) & Acharya Institute of Graduate Studies',
+      date: 'March 27, 2024 – April 21, 2024',
+      credentialId: 'Ref. No. A/IN/216/24-25',
+      previewImage: 'assets/certificates/cranes-varsity-internship.jpg',
+      file: 'assets/certificates/cranes-varsity-internship.pdf',
+      expectedFilename: 'assets/certificates/cranes-varsity-internship.pdf'
     }
   }
 };
