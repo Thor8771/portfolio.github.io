@@ -1202,14 +1202,20 @@ ol {
   border: 1px solid var(--border-strong);
 }
 
-.company-emblem--nhai {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(34, 211, 238, 0.18));
-  color: #34d399;
+.company-emblem--logo {
+  width: 68px;
+  height: 56px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border-color: var(--border-subtle);
+  overflow: hidden;
 }
 
-.company-emblem--welspun {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(34, 211, 238, 0.16));
-  color: var(--accent-primary);
+.company-emblem--logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .exp-role {
@@ -1217,6 +1223,15 @@ ol {
   font-size: 1.25rem;
   font-weight: 700;
   margin-bottom: 4px;
+}
+
+.exp-role-note {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 6px;
+  vertical-align: middle;
 }
 
 .exp-company {
