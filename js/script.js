@@ -33,35 +33,40 @@ const PORTFOLIO_CONFIG = {
     publicKey: 'YOUR_EMAILJS_PUBLIC_KEY'
   },
 
-  // Certificate Preview Data (set `file` to e.g. 'assets/certificates/java-certificate.pdf' or '.jpg')
+  // Certificate Preview Data
   certificates: {
     java: {
       title: 'Java Programming Certificate',
-      issuer: '[Issuing Organization — Editable]',
-      date: '[Completion Date — Editable]',
-      file: '',
-      expectedFilename: 'assets/certificates/java-certificate.pdf'
+      issuer: 'Sololearn',
+      date: 'December 14, 2022',
+      credentialId: 'CT-E5G4SLHU',
+      previewImage: 'assets/certificates/sololearn-java.jpg',
+      file: 'assets/certificates/sololearn-java.pdf',
+      expectedFilename: 'assets/certificates/sololearn-java.pdf'
     },
     python: {
-      title: 'Python Programming Certificate',
-      issuer: '[Issuing Organization — Editable]',
-      date: '[Completion Date — Editable]',
-      file: '',
-      expectedFilename: 'assets/certificates/python-certificate.pdf'
+      title: 'Python Programming Certificate (Python for Beginners)',
+      issuer: 'Sololearn',
+      date: 'January 3, 2023',
+      credentialId: 'CT-QPO4IIPI',
+      file: 'assets/certificates/sololearn-python.pdf',
+      expectedFilename: 'assets/certificates/sololearn-python.pdf'
     },
     'google-python': {
-      title: 'Google Python Certificate (Coursera)',
+      title: 'Google Python Certificate (Coursera) — Crash Course on Python',
       issuer: 'Google / Coursera',
-      date: '[Completion Date — Editable]',
-      file: '',
-      expectedFilename: 'assets/certificates/google-python-coursera.pdf'
+      date: 'February 15, 2023',
+      verifyUrl: 'https://coursera.org/verify/V4HYGBVNJQ5H',
+      file: 'assets/certificates/coursera-google-python.pdf',
+      expectedFilename: 'assets/certificates/coursera-google-python.pdf'
     },
-    'cyber-security': {
-      title: 'Cyber Security Programme Certificate',
-      issuer: '[Issuing Organization — Editable]',
-      date: '[Completion Date — Editable]',
-      file: '',
-      expectedFilename: 'assets/certificates/cyber-security-certificate.pdf'
+    'hackerrank-python': {
+      title: 'Python (Basic) Skill Certificate',
+      issuer: 'HackerRank',
+      date: 'January 3, 2023',
+      credentialId: '833FFA1D6E3A',
+      file: 'assets/certificates/hackerrank-python-basic.jpg',
+      expectedFilename: 'assets/certificates/hackerrank-python-basic.jpg'
     },
     'wix-website': {
       title: 'Develop a Company Website with Wix',
@@ -70,6 +75,13 @@ const PORTFOLIO_CONFIG = {
       verifyUrl: 'https://coursera.org/verify/UJUYKWU6TBPR',
       file: '',
       expectedFilename: 'assets/certificates/coursera-wix-website.pdf'
+    },
+    'cyber-security': {
+      title: 'Cyber Security Programme Certificate',
+      issuer: '[Issuing Organization — Editable]',
+      date: '[Completion Date — Editable]',
+      file: '',
+      expectedFilename: 'assets/certificates/cyber-security-certificate.pdf'
     }
   }
 };
@@ -927,12 +939,16 @@ function initModals() {
       const verifyBtnHtml = cert.verifyUrl
         ? `<a href="${escapeHtml(cert.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Verify Certificate Online</a>`
         : '';
+      const credentialHtml = cert.credentialId
+        ? `<p><strong>Certificate ID:</strong> <code>${escapeHtml(cert.credentialId)}</code></p>`
+        : '';
 
-      if (cert.file) {
-        const isPdf = cert.file.toLowerCase().endsWith('.pdf');
+      if (cert.file || cert.previewImage) {
+        const displaySrc = cert.previewImage || cert.file;
+        const isPdf = displaySrc.toLowerCase().endsWith('.pdf');
         const previewHtml = isPdf
-          ? `<div class="modal-preview-box"><iframe src="${escapeHtml(cert.file)}" title="${escapeHtml(cert.title)}" style="height:400px; border:0;"></iframe></div>`
-          : `<div class="modal-preview-box"><img src="${escapeHtml(cert.file)}" alt="${escapeHtml(cert.title)}" /></div>`;
+          ? `<div class="modal-preview-box"><iframe src="${escapeHtml(displaySrc)}" title="${escapeHtml(cert.title)}" style="height:400px; border:0;"></iframe></div>`
+          : `<div class="modal-preview-box"><img src="${escapeHtml(displaySrc)}" alt="${escapeHtml(cert.title)}" /></div>`;
 
         openModal(
           cert.title,
@@ -940,8 +956,9 @@ function initModals() {
           ${previewHtml}
           <p><strong>Issuing Organization:</strong> ${escapeHtml(cert.issuer)}</p>
           <p><strong>Completion Date:</strong> ${escapeHtml(cert.date)}</p>
+          ${credentialHtml}
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="${escapeHtml(cert.file)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open Certificate File</a>
+            ${cert.file ? `<a href="${escapeHtml(cert.file)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open Certificate File</a>` : ''}
             ${verifyBtnHtml}
           </div>
           `
@@ -959,6 +976,7 @@ function initModals() {
           </div>
           <p><strong>Issuing Organization:</strong> ${escapeHtml(cert.issuer)}</p>
           <p><strong>Completion Date:</strong> ${escapeHtml(cert.date)}</p>
+          ${credentialHtml}
           ${verifyBtnHtml ? `<div style="margin-bottom:14px;">${verifyBtnHtml}</div>` : ''}
           <p style="font-size:0.9rem; color:var(--text-muted);">
             <strong>How to attach your local certificate file:</strong><br />
