@@ -192,29 +192,11 @@ const SKILLS_DATA = {
   'sap-mm': {
     title: 'SAP MM',
     category: 'SAP & ERP',
-    level: 'Learning',
+    level: 'Basic Knowledge',
     description:
       'Materials Management module fundamentals covering procurement, inventory records, and material movement tracking.',
     usage:
-      'Learned foundational concepts alongside hands-on inventory and material movement record handling.'
-  },
-  'sap-pp': {
-    title: 'SAP PP',
-    category: 'SAP & ERP',
-    level: 'Learning',
-    description:
-      'Production Planning module fundamentals related to manufacturing schedules, production records, and shop-floor data.',
-    usage:
-      'Learned alongside maintaining production records in an industrial environment.'
-  },
-  'sap-sd': {
-    title: 'SAP SD',
-    category: 'SAP & ERP',
-    level: 'Learning',
-    description:
-      'Sales and Distribution module fundamentals covering order-to-dispatch records and operational documentation.',
-    usage:
-      'Studied core module concepts in connection with material dispatch and compliance documentation.'
+      'Applied basic knowledge alongside hands-on inventory and material movement record handling.'
   },
   'erp-systems': {
     title: 'ERP Systems',
