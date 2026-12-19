@@ -1854,7 +1854,7 @@ a.contact-card__value:hover {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 22px;
 }
 
 .contact-form-subtitle {
