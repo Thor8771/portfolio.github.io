@@ -904,9 +904,13 @@ function initModals() {
         .map((h) => `<li style="margin-bottom:6px;">&bull; ${escapeHtml(h)}</li>`)
         .join('');
 
+      const profileLink = PORTFOLIO_CONFIG.githubProfileUrl || 'https://github.com/shubhamquantum';
       const repoSection = repoUrl
         ? `<a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open GitHub Repository</a>`
-        : `<p style="font-size:0.86rem; color:var(--text-muted); margin-top:12px;">GitHub repository link is currently an editable placeholder. Add the URL in <code>js/script.js</code> under <code>PORTFOLIO_CONFIG.projectRepos.${escapeHtml(project.repoKey)}</code>.</p>`;
+        : `<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <a href="${escapeHtml(profileLink)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Visit GitHub Profile</a>
+            <a href="#contact" class="btn btn--secondary btn--sm" onclick="document.getElementById('modal-close-btn').click()">Request Walkthrough</a>
+          </div>`;
 
       openModal(
         project.title,
@@ -1081,17 +1085,23 @@ function initPlaceholders() {
   document.querySelectorAll('[data-project-repo]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.projectRepo;
+      const project = PROJECTS_DATA[key];
       const url = PORTFOLIO_CONFIG.projectRepos[key];
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
+        const profileLink = PORTFOLIO_CONFIG.githubProfileUrl || 'https://github.com/shubhamquantum';
         openModal(
-          'GitHub Repository Placeholder',
+          project ? `${project.title} — Source Code` : 'Source Code',
           `
-          <p>A repository URL has not been linked for this project yet.</p>
-          <p>
-            Open <code>js/script.js</code> and set <code>PORTFOLIO_CONFIG.projectRepos.${escapeHtml(key)}</code> to your live GitHub repository URL.
+          <p>The public GitHub repository for this project is currently being prepared for release.</p>
+          <p style="color:var(--text-muted);">
+            You can visit my GitHub profile or reach out through the contact form for a code walkthrough or project details.
           </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <a href="${escapeHtml(profileLink)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Visit GitHub Profile</a>
+            <a href="#contact" class="btn btn--outline btn--sm" onclick="document.getElementById('modal-close-btn').click()">Contact Me</a>
+          </div>
           `
         );
       }
