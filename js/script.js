@@ -97,6 +97,15 @@ const PORTFOLIO_CONFIG = {
       previewImage: 'assets/certificates/cranes-varsity-internship.jpg',
       file: 'assets/certificates/cranes-varsity-internship.pdf',
       expectedFilename: 'assets/certificates/cranes-varsity-internship.pdf'
+    },
+    'bca-provisional': {
+      title: 'BCA Provisional Degree Certificate',
+      issuer: 'Bengaluru City University (DigiLocker Verified)',
+      date: 'Result: September 5, 2024 (Exam: July 2024)',
+      credentialId: 'Reg. No. U18AJ21S0300 | 87.10% (8.87 CGPA)',
+      previewImage: 'assets/certificates/bca-provisional-degree.jpg',
+      file: 'assets/certificates/bca-provisional-degree.pdf',
+      expectedFilename: 'assets/certificates/bca-provisional-degree.pdf'
     }
   }
 };

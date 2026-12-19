@@ -1131,6 +1131,40 @@ ol {
   color: var(--accent-primary);
 }
 
+/* Interactive Degree / CGPA Triggers */
+.profile-mini-stat--interactive,
+.stat-card--interactive,
+.edu-metric--interactive {
+  text-align: left;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.profile-mini-stat--interactive:hover,
+.edu-metric--interactive:hover,
+.highlight-pill--interactive:hover,
+.badge--interactive:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-card--interactive:hover {
+  transform: translateY(-3px);
+}
+
+.edu-metric__hint {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 /* --------------------------------------------------------------------------
    9. Professional Experience Vertical Timeline
    -------------------------------------------------------------------------- */
