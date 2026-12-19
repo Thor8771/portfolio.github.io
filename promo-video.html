@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Kushwaha — Animated Portfolio Video Studio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0d1424;
+      --border: rgba(34, 211, 238, 0.25);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-2: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+
+    .studio-header {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .studio-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .studio-title span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .stage-wrap {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-radius: 10px;
+      background: #070b14;
+    }
+
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #031320;
+    }
+
+    .btn-secondary {
+      background: #16223b;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .scrubber-wrap {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .time-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-width: 90px;
+      text-align: right;
+    }
+
+    .status-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-bar strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <h1 class="studio-title">Shubham Kushwaha &mdash; <span>Animated Portfolio Video (1080p)</span></h1>
+    <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+  </header>
+
+  <main class="stage-wrap">
+    <canvas id="video-canvas" width="1920" height="1080"></canvas>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="play-pause-btn">Pause</button>
+        <button type="button" class="btn-secondary" id="replay-btn">Replay</button>
+        <button type="button" class="btn-primary" id="export-btn">Download Video (1080p)</button>
+      </div>
+
+      <div class="scrubber-wrap">
+        <input type="range" id="scrubber" min="0" max="28000" value="0" step="50" aria-label="Video timeline" />
+        <span class="time-label" id="time-label">00:00 / 00:28</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="status-bar">
+    <span id="status-text">Playing 6-scene animated portfolio showcase (1920&times;1080 @ 60fps).</span>
+    <span>Tip: Click <strong>Download Video (1080p)</strong> to record and save the animated file.</span>
+  </div>
+
+  <script>
+    'use strict';
+
+    const canvas = document.getElementById('video-canvas');
+    const ctx = canvas.getContext('2d');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const exportBtn = document.getElementById('export-btn');
+    const scrubber = document.getElementById('scrubber');
+    const timeLabel = document.getElementById('time-label');
+    const statusText = document.getElementById('status-text');
+
+    const W = 1920;
+    const H = 1080;
+    const DURATION = 28000; // 28 seconds
+
+    let currentTime = 0;
+    let isPlaying = true;
+    let isExporting = false;
+    let lastFrameTime = performance.now();
+
+    // Load real portfolio assets
+    const assetPaths = {
+      profile: 'assets/images/profile.jpg',
+      nhai: 'assets/images/nhai-logo.svg',
+      welspun: 'assets/images/welspun-logo.png',
+      insurance: 'assets/images/project-insurance.jpg',
+      banking: 'assets/images/project-banking.jpg',
+      chatbot: 'assets/images/project-chatbot.jpg'
+    };
+
+    const images = {};
+    Object.entries(assetPaths).forEach(([key, src]) => {
+      const img = new Image();
+      img.onload = () => { images[key] = img; };
+      img.src = src;
+    });
+
+    // Deterministic ambient particles
+    const particles = Array.from({ length: 42 }, (_, i) => ({
+      x: ((i * 193) % W),
+      y: ((i * 317) % H),
+      r: (i % 3) + 1.5,
+      speed: 14 + (i % 5) * 7,
+      alpha: 0.14 + (i % 4) * 0.07
+    }));
+
+    // Easing & math helpers
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const segment = (t, start, end) => clamp((t - start) / (end - start));
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawBackground(t) {
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, W, H);
+
+      // Animated radial glows
+      const g1 = ctx.createRadialGradient(
+        1550 + Math.sin(t * 0.0007) * 90,
+        210 + Math.cos(t * 0.0005) * 60,
+        40,
+        1550,
+        210,
+        760
+      );
+      g1.addColorStop(0, 'rgba(34, 211, 238, 0.18)');
+      g1.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(
+        340 + Math.cos(t * 0.0006) * 80,
+        880 + Math.sin(t * 0.0005) * 50,
+        40,
+        340,
+        880,
+        680
+      );
+      g2.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
+      g2.addColorStop(1, 'rgba(59, 130, 246, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+      ctx.lineWidth = 1;
+      const offset = (t * 0.015) % 80;
+      for (let x = -80; x < W + 80; x += 80) {
+        ctx.beginPath();
+        ctx.moveTo(x + offset, 0);
+        ctx.lineTo(x + offset, H);
+        ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      // Floating particles
+      particles.forEach((p) => {
+        const py = (p.y - (t * p.speed) / 1000) % H;
+        const drawY = py < 0 ? py + H : py;
+        ctx.fillStyle = `rgba(34, 211, 238, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, drawY, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawGlassCard(x, y, w, h, alpha = 1, border = 'rgba(34, 211, 238, 0.28)') {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+      roundRect(x, y, w, h, 24);
+      ctx.fill();
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawEyebrow(text, x, y, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = '600 22px "JetBrains Mono", monospace';
+      const padX = 24;
+      const tw = ctx.measureText(text).width + padX * 2;
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.12)';
+      roundRect(x, y, tw, 46, 23);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillText(text, x + padX, y + 31);
+      ctx.restore();
+    }
+
+    function sceneAlpha(t, s, e, fade = 420) {
+      if (t < s || t > e) return 0;
+      const inA = clamp((t - s) / fade);
+      const outA = clamp((e - t) / fade);
+      return Math.min(inA, outA);
+    }
+
+    /* Scene 1: Kinetic Hero Intro (0 - 4.8s) */
+    function drawScene1(t) {
+      const a = sceneAlpha(t, 0, 4800, 450);
+      if (a <= 0) return;
+
+      const p = easeOutCubic(segment(t, 120, 1200));
+      ctx.save();
+      ctx.globalAlpha = a;
+
+      // Left copy
+      drawEyebrow('PORTFOLIO SHOWCASE // 2026', 140, 210 + (1 - p) * 24, a);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 36px "Inter", sans-serif';
+      ctx.fillText("Hello, I'm", 140, 325 + (1 - p) * 28);
+
+      const grad = ctx.createLinearGradient(140, 350, 950, 450);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.55, '#e2e8f0');
+      grad.addColorStop(1, '#22d3ee');
+      ctx.fillStyle = grad;
+      ctx.font = '800 94px "Space Grotesk", sans-serif';
+      ctx.fillText('Shubham Kushwaha', 140, 428 + (1 - p) * 32);
+
+      // Animated subtitle cycling
+      const roles = [
+        'BCA Graduate  •  8.87 CGPA',
+        'MIS & Data Management Professional',
+        'Computer Operator @ NHAI  •  SAP MM'
+      ];
+      const roleIdx = Math.min(2, Math.floor(t / 1450));
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 40px "Space Grotesk", sans-serif';
+      ctx.fillText(roles[roleIdx], 140, 515 + (1 - p) * 20);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 28px "Inter", sans-serif';
+      ctx.fillText('Passionate about data management, ERP workflows, MIS reporting,', 140, 600);
+      ctx.fillText('and continuous growth in analytics & enterprise technologies.', 140, 642);
+
+      // Bottom verified pills
+      const pills = ['Adipur, Gujarat', 'NHAI (PIU Gandhidham)', 'Welspun World', 'Bengaluru City University'];
+      let px = 140;
+      pills.forEach((label, idx) => {
+        const pp = easeOutCubic(segment(t, 600 + idx * 140, 1150 + idx * 140));
+        ctx.save();
+        ctx.globalAlpha = a * pp;
+        ctx.font = '500 21px "Inter", sans-serif';
+        const pw = ctx.measureText(label).width + 36;
+        ctx.fillStyle = 'rgba(18, 28, 49, 0.9)';
+        roundRect(px, 730 + (1 - pp) * 18, pw, 50, 10);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillText(label, px + 18, 762 + (1 - pp) * 18);
+        px += pw + 16;
+        ctx.restore();
+      });
+
+      // Right Profile Portrait Frame
+      const imgP = easeOutCubic(segment(t, 250, 1250));
+      const fx = 1280;
+      const fy = 210 + (1 - imgP) * 40;
+      drawGlassCard(fx, fy, 500, 610, a * imgP, 'rgba(34, 211, 238, 0.45)');
+
+      if (images.profile) {
+        ctx.save();
+        ctx.globalAlpha = a * imgP;
+        roundRect(fx + 28, fy + 28, 444, 444, 20);
+        ctx.clip();
+        ctx.drawImage(images.profile, fx + 28, fy + 28, 444, 444);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 20px "JetBrains Mono", monospace';
+      ctx.fillText('VERIFIED PORTFOLIO', fx + 28, fy + 518);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 28px "Space Grotesk", sans-serif';
+      ctx.fillText('Data • MIS • SAP • Python', fx + 28, fy + 562);
+
+      ctx.restore();
+    }
+
+    /* Scene 2: Professional Experience (4.6 - 9.8s) */
+    function drawScene2(t) {
+      const a = sceneAlpha(t, 4600, 9800, 450);
+      if (a <= 0) return;
+
+      const p1 = easeOutCubic(segment(t, 4800, 5600));
+      const p2 = easeOutCubic(segment(t, 5200, 6000));
+
+      ctx.save();
+      ctx.globalAlpha = a;
+      drawEyebrow('01 / PROFESSIONAL EXPERIENCE', 140, 110, a);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 60px "Space Grotesk", sans-serif';
+      ctx.fillText('Operational & Enterprise Experience', 140, 225);
+
+      // Card 1: NHAI
+      const c1y = 285 + (1 - p1) * 40;
+      drawGlassCard(140, c1y, 790, 620, a * p1, 'rgba(16, 185, 129, 0.45)');
+
+      // Logo box
+      ctx.fillStyle = '#ffffff';
+      roundRect(180, c1y + 40, 136, 94, 14);
+      ctx.fill();
+      if (images.nhai) {
+        ctx.drawImage(images.nhai, 192, c1y + 48, 112, 78);
+      }
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = '600 20px "JetBrains Mono", monospace';
+      ctx.fillText('CURRENT • NOV 2026 – PRESENT', 340, c1y + 68);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 36px "Space Grotesk", sans-serif';
+      ctx.fillText('Computer Operator (Contractual)', 340, c1y + 112);
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 24px "Inter", sans-serif';
+      ctx.fillText('NHAI — PIU Gandhidham, Adipur (Kutch)', 180, c1y + 185);
+
+      const nhaiBullets = [
+        '• Draft official letters & manage office documentation',
+        '• Perform data entry & related office operations',
+        '• Learning e-Office for digital file & record management',
+        '• Maintain Excel-based trackers, records & reports'
+      ];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 25px "Inter", sans-serif';
+      nhaiBullets.forEach((b, i) => ctx.fillText(b, 180, c1y + 260 + i * 64));
+
+      // Card 2: Welspun
+      const c2y = 285 + (1 - p2) * 40;
+      drawGlassCard(990, c2y, 790, 620, a * p2, 'rgba(34, 211, 238, 0.45)');
+
+      ctx.fillStyle = '#ffffff';
+      roundRect(1030, c2y + 40, 136, 94, 14);
+      ctx.fill();
+      if (images.welspun) {
+        ctx.drawImage(images.welspun, 1042, c2y + 48, 112, 78);
+      }
+
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 20px "JetBrains Mono", monospace';
+      ctx.fillText('FULL-TIME • NOV 2025 – NOV 2026', 1190, c2y + 68);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 36px "Space Grotesk", sans-serif';
+      ctx.fillText('MIS Executive (DEO)', 1190, c2y + 112);
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 24px "Inter", sans-serif';
+      ctx.fillText('Welspun Living Ltd. / Welspun World, Anjar', 1030, c2y + 185);
+
+      const welspunBullets = [
+        '• Performed SAP data entry & operational record keeping',
+        '• Prepared Excel reports & resolved data discrepancies',
+        '• Handled excise, production, inventory & material logs',
+        '• Basic knowledge of SAP S/4HANA Materials Mgmt (MM)'
+      ];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 25px "Inter", sans-serif';
+      welspunBullets.forEach((b, i) => ctx.fillText(b, 1030, c2y + 260 + i * 64));
+
+      ctx.restore();
+    }
+
+    /* Scene 3: Education & Internship (9.6 - 14.8s) */
+    function drawScene3(t) {
+      const a = sceneAlpha(t, 9600, 14800, 450);
+      if (a <= 0) return;
+
+      const p = easeOutCubic(segment(t, 9800, 10800));
+      const cgpaVal = (8.87 * easeOutCubic(segment(t, 10000, 11600))).toFixed(2);
+
+      ctx.save();
+      ctx.globalAlpha = a;
+      drawEyebrow('02 / EDUCATION & INTERNSHIP', 140, 110, a);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 60px "Space Grotesk", sans-serif';
+      ctx.fillText('Academic Foundation & AI/ML Internship', 140, 225);
+
+      // 3 Education cards
+      const edus = [
+        { title: 'BCA (2021 – 2024)', inst: 'Bengaluru City University', stat: `${cgpaVal} / 10.0`, label: 'CGPA (87.10%)' },
+        { title: 'Class XII (2021)', inst: 'Uttar Pradesh Board', stat: '78%', label: 'Intermediate' },
+        { title: 'Class X (2019)', inst: 'Uttar Pradesh Board', stat: '80%', label: 'High School' }
+      ];
+      edus.forEach((ed, idx) => {
+        const ep = easeOutCubic(segment(t, 9800 + idx * 180, 10600 + idx * 180));
+        const x = 140 + idx * 555;
+        const y = 285 + (1 - ep) * 35;
+        drawGlassCard(x, y, 520, 270, a * ep);
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '700 48px "Space Grotesk", sans-serif';
+        ctx.fillText(ed.stat, x + 36, y + 95);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillText(ed.label.toUpperCase(), x + 36, y + 132);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 28px "Space Grotesk", sans-serif';
+        ctx.fillText(ed.title, x + 36, y + 190);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '400 22px "Inter", sans-serif';
+        ctx.fillText(ed.inst, x + 36, y + 230);
+      });
+
+      // Internship Card
+      const ip = easeOutCubic(segment(t, 10500, 11400));
+      const iy = 605 + (1 - ip) * 35;
+      drawGlassCard(140, iy, 1630, 310, a * ip, 'rgba(59, 130, 246, 0.45)');
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 22px "JetBrains Mono", monospace';
+      ctx.fillText('TECHNICAL INTERNSHIP  •  27 MAR 2024 – 21 APR 2024  •  CRANES VARSITY, BANGALORE', 185, iy + 64);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 42px "Space Grotesk", sans-serif';
+      ctx.fillText('Data Science Intern — Artificial Intelligence & Machine Learning', 185, iy + 125);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 26px "Inter", sans-serif';
+      ctx.fillText('• Data preprocessing, exploratory data analysis (EDA), and Python analytics workflows', 185, iy + 195);
+      ctx.fillText('• Regression, classification, and model evaluation on structured datasets (Ref: A/IN/216/24-25)', 185, iy + 245);
+
+      ctx.restore();
+    }
+
+    /* Scene 4: Technical Skills Matrix (14.6 - 19.8s) */
+    function drawScene4(t) {
+      const a = sceneAlpha(t, 14600, 19800, 450);
+      if (a <= 0) return;
+
+      ctx.save();
+      ctx.globalAlpha = a;
+      drawEyebrow('03 / TECHNICAL CAPABILITIES', 140, 110, a);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 60px "Space Grotesk", sans-serif';
+      ctx.fillText('Tools, ERP, Programming & AI Stack', 140, 225);
+
+      const groups = [
+        {
+          title: 'Data, MIS & Office',
+          items: ['Data Entry & Docs', 'Microsoft Excel', 'MIS & Reporting', 'e-Office (Learning)', 'Microsoft Word', 'PowerPoint']
+        },
+        {
+          title: 'SAP & Operations',
+          items: ['SAP S/4HANA (Learning)', 'SAP MM (Basic)', 'ERP Systems', 'Excise & Compliance', 'Production & Inventory']
+        },
+        {
+          title: 'Code & Analytics',
+          items: ['HTML5 & CSS3', 'JavaScript', 'Python', 'Java', 'SQL', 'Power BI (Basics)', 'C & Data Structures']
+        },
+        {
+          title: 'AI Productivity',
+          items: ['ChatGPT', 'Claude', 'Google Gemini', 'AI Research', 'Prompt Engineering', 'AI Documentation']
+        }
+      ];
+
+      groups.forEach((grp, gi) => {
+        const gp = easeOutCubic(segment(t, 14800 + gi * 180, 15600 + gi * 180));
+        const col = gi % 2;
+        const row = Math.floor(gi / 2);
+        const gx = 140 + col * 840;
+        const gy = 285 + row * 320 + (1 - gp) * 30;
+        drawGlassCard(gx, gy, 800, 285, a * gp);
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '700 30px "Space Grotesk", sans-serif';
+        ctx.fillText(grp.title, gx + 34, gy + 58);
+
+        let tx = gx + 34;
+        let ty = gy + 95;
+        grp.items.forEach((item) => {
+          ctx.font = '500 21px "Inter", sans-serif';
+          const tw = ctx.measureText(item).width + 32;
+          if (tx + tw > gx + 768) {
+            tx = gx + 34;
+            ty += 58;
+          }
+          ctx.fillStyle = '#121c31';
+          roundRect(tx, ty, tw, 44, 6);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillText(item, tx + 16, ty + 29);
+          tx += tw + 12;
+        });
+      });
+
+      ctx.restore();
+    }
+
+    /* Scene 5: Projects & Verified Certifications (19.6 - 24.8s) */
+    function drawScene5(t) {
+      const a = sceneAlpha(t, 19600, 24800, 450);
+      if (a <= 0) return;
+
+      ctx.save();
+      ctx.globalAlpha = a;
+      drawEyebrow('04 / PROJECTS & CERTIFICATIONS', 140, 110, a);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 60px "Space Grotesk", sans-serif';
+      ctx.fillText('Applied Projects & Verified Credentials', 140, 225);
+
+      const projects = [
+        { img: 'insurance', title: 'Insurance Cost Prediction', tag: 'Python • Scikit-learn • Pandas' },
+        { img: 'banking', title: 'Banking Management System', tag: 'Java • SQL • Database Mgmt' },
+        { img: 'chatbot', title: 'Lead Generation Chatbot', tag: 'Python / JS • AI Concepts' }
+      ];
+
+      projects.forEach((pr, idx) => {
+        const pp = easeOutCubic(segment(t, 19800 + idx * 200, 20650 + idx * 200));
+        const px = 140 + idx * 555;
+        const py = 280 + (1 - pp) * 35;
+        drawGlassCard(px, py, 520, 420, a * pp);
+
+        if (images[pr.img]) {
+          ctx.save();
+          ctx.globalAlpha = a * pp;
+          roundRect(px + 20, py + 20, 480, 250, 14);
+          ctx.clip();
+          ctx.drawImage(images[pr.img], px + 20, py + 20, 480, 250);
+          ctx.restore();
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 28px "Space Grotesk", sans-serif';
+        ctx.fillText(pr.title, px + 24, py + 325);
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '500 20px "JetBrains Mono", monospace';
+        ctx.fillText(pr.tag, px + 24, py + 372);
+      });
+
+      // Bottom Verified Certificates Strip
+      const cp = easeOutCubic(segment(t, 20600, 21400));
+      drawGlassCard(140, 745 + (1 - cp) * 25, 1630, 175, a * cp, 'rgba(34, 211, 238, 0.4)');
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 21px "JetBrains Mono", monospace';
+      ctx.fillText('7 VERIFIED CERTIFICATES & DEGREE CREDENTIALS', 180, 798 + (1 - cp) * 25);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = '500 25px "Inter", sans-serif';
+      ctx.fillText('Google Python (Coursera)  •  NIELIT Cyber Security  •  Sololearn Java & Python  •  HackerRank Python  •  Cranes Varsity', 180, 862 + (1 - cp) * 25);
+
+      ctx.restore();
+    }
+
+    /* Scene 6: Call To Action (24.6 - 28.0s) */
+    function drawScene6(t) {
+      const a = sceneAlpha(t, 24600, 28000, 450);
+      if (a <= 0) return;
+
+      const p = easeOutCubic(segment(t, 24750, 25700));
+      ctx.save();
+      ctx.globalAlpha = a;
+
+      drawGlassCard(220, 210 + (1 - p) * 35, 1480, 660, a * p, 'rgba(34, 211, 238, 0.5)');
+      drawEyebrow('OPEN TO OPPORTUNITIES', 760, 275 + (1 - p) * 25, a * p);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 78px "Space Grotesk", sans-serif';
+      ctx.fillText("Let's Work Together", W / 2, 425 + (1 - p) * 25);
+
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 32px "JetBrains Mono", monospace';
+      ctx.fillText('thor8771.github.io/portfolio.github.io', W / 2, 505 + (1 - p) * 20);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '500 28px "Inter", sans-serif';
+      ctx.fillText('shubhamsumahi2004@gmail.com   •   +91-9120747767', W / 2, 600);
+      ctx.fillText('Adipur, Gujarat, India   •   github.com/shubhamquantum', W / 2, 655);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 22px "Inter", sans-serif';
+      ctx.fillText('MIS & Data Management  •  Computer Operations  •  SAP MM & Analytics', W / 2, 765);
+      ctx.textAlign = 'left';
+
+      ctx.restore();
+    }
+
+    function renderFrame(t) {
+      drawBackground(t);
+      drawScene1(t);
+      drawScene2(t);
+      drawScene3(t);
+      drawScene4(t);
+      drawScene5(t);
+      drawScene6(t);
+
+      // Subtle timeline progress bar along bottom edge
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.fillRect(0, H - 6, W, 6);
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, '#22d3ee');
+      grad.addColorStop(1, '#3b82f6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, H - 6, W * (t / DURATION), 6);
+    }
+
+    function formatTime(ms) {
+      const s = Math.floor(ms / 1000);
+      return `00:${String(s).padStart(2, '0')}`;
+    }
+
+    function loop(now) {
+      const dt = now - lastFrameTime;
+      lastFrameTime = now;
+
+      if (isPlaying) {
+        currentTime += dt;
+        if (currentTime >= DURATION) {
+          if (isExporting) {
+            currentTime = DURATION;
+          } else {
+            currentTime = 0;
+          }
+        }
+      }
+
+      renderFrame(currentTime);
+      scrubber.value = Math.round(currentTime);
+      timeLabel.textContent = `${formatTime(currentTime)} / 00:28`;
+
+      requestAnimationFrame(loop);
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (isExporting) return;
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? 'Pause' : 'Play';
+    });
+
+    replayBtn.addEventListener('click', () => {
+      if (isExporting) return;
+      currentTime = 0;
+      isPlaying = true;
+      playPauseBtn.textContent = 'Pause';
+    });
+
+    scrubber.addEventListener('input', () => {
+      if (isExporting) return;
+      currentTime = Number(scrubber.value);
+      renderFrame(currentTime);
+      timeLabel.textContent = `${formatTime(currentTime)} / 00:28`;
+    });
+
+    // Real-time 1080p MediaRecorder export (MP4 on supported Chromium, WebM fallback)
+    exportBtn.addEventListener('click', () => {
+      if (isExporting) return;
+
+      if (window.location.protocol === 'file:') {
+        statusText.innerHTML = 'For video download, open this page on your live GitHub Pages URL (<code>promo-video.html</code>) or via a local HTTP server.';
+        return;
+      }
+
+      if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+        statusText.textContent = 'Your browser does not support in-browser video recording. Please try Chrome or Edge.';
+        return;
+      }
+
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
+        { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+        { mime: 'video/webm', ext: 'webm' }
+      ];
+      const chosen = candidates.find((c) => MediaRecorder.isTypeSupported(c.mime)) || { mime: '', ext: 'webm' };
+
+      let stream;
+      let recorder;
+      try {
+        stream = canvas.captureStream(60);
+        recorder = chosen.mime
+          ? new MediaRecorder(stream, { mimeType: chosen.mime, videoBitsPerSecond: 6000000 })
+          : new MediaRecorder(stream, { videoBitsPerSecond: 6000000 });
+      } catch (err) {
+        statusText.textContent = `Could not start video recording: ${err.message}`;
+        return;
+      }
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: chosen.mime || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Shubham_Kushwaha_Portfolio_Video.${chosen.ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        isExporting = false;
+        exportBtn.disabled = false;
+        playPauseBtn.disabled = false;
+        replayBtn.disabled = false;
+        exportBtn.textContent = 'Download Video (1080p)';
+        statusText.innerHTML = `Export complete! Saved <strong>Shubham_Kushwaha_Portfolio_Video.${chosen.ext}</strong>.`;
+      };
+
+      isExporting = true;
+      exportBtn.disabled = true;
+      playPauseBtn.disabled = true;
+      replayBtn.disabled = true;
+      exportBtn.textContent = 'Recording (28s)...';
+      statusText.textContent = 'Recording 1080p @ 60fps portfolio video — please keep this tab active for 28 seconds...';
+
+      currentTime = 0;
+      isPlaying = true;
+      lastFrameTime = performance.now();
+      recorder.start(250);
+
+      const checkEnd = setInterval(() => {
+        if (currentTime >= DURATION) {
+          clearInterval(checkEnd);
+          isPlaying = false;
+          recorder.stop();
+        }
+      }, 100);
+    });
+
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
