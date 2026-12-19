@@ -471,7 +471,7 @@ const PROJECTS_DATA = {
       'Designed around structured information gathering and user engagement.',
       'Implementation stack kept flexible/editable (Python or JavaScript).'
     ],
-    technologies: ['Python / JavaScript (Editable)', 'AI Concepts', 'Chatbot Development'],
+    technologies: ['Python / JavaScript', 'AI Concepts', 'Chatbot Development'],
     repoKey: 'chatbot'
   }
 };
