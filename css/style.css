@@ -864,12 +864,44 @@ ol {
 
 .profile-image-wrap {
   position: relative;
-  border-radius: var(--radius-lg);
+  padding: 3px;
+  border-radius: calc(var(--radius-lg) + 3px);
   overflow: hidden;
   aspect-ratio: 1 / 1;
+  background: rgba(168, 85, 247, 0.22);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.36);
+}
+
+/* Rotating Neon Glowing Line Around the Photo */
+.profile-image-wrap::before {
+  content: '';
+  position: absolute;
+  width: 170%;
+  height: 170%;
+  top: -35%;
+  left: -35%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 215deg,
+    rgba(168, 85, 247, 0.35) 260deg,
+    #c084fc 310deg,
+    #f5d0fe 340deg,
+    #22d3ee 354deg,
+    transparent 360deg
+  );
+  animation: orbitGlowLine 3.6s linear infinite;
+  pointer-events: none;
+}
+
+.profile-image-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   background: var(--bg-secondary);
-  border: 1.5px solid rgba(192, 132, 252, 0.55);
-  box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
 }
 
 .profile-image {
@@ -947,6 +979,15 @@ ol {
   50% {
     opacity: 1;
     transform: scale(1.22) rotate(22deg);
+  }
+}
+
+@keyframes orbitGlowLine {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }
 
@@ -2314,6 +2355,7 @@ textarea.form-control {
   .typing-cursor,
   .profile-frame,
   .profile-frame::before,
+  .profile-image-wrap::before,
   .profile-image,
   .profile-sparkle {
     animation: none;
