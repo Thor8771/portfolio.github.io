@@ -28,9 +28,9 @@ const PORTFOLIO_CONFIG = {
 
   // EmailJS Public Configuration (safe for frontend; never put private/secret keys here)
   emailjs: {
-    serviceId: 'YOUR_EMAILJS_SERVICE_ID',
-    templateId: 'YOUR_EMAILJS_TEMPLATE_ID',
-    publicKey: 'YOUR_EMAILJS_PUBLIC_KEY'
+    serviceId: 'service_9u2hiwd',
+    templateId: 'template_y73md1v',
+    publicKey: 'yaxCe2diOknf2LTnz'
   },
 
   // Certificate Preview Data (all entries use JPG previewImage for 100% cross-browser compatibility)
