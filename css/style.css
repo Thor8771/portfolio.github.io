@@ -626,6 +626,85 @@ ol {
   font-size: 0.84rem;
 }
 
+/* Resume Dropdown Menu */
+.resume-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.resume-dropdown__chevron {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition-fast);
+}
+
+.resume-dropdown.is-open .resume-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.resume-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 224px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+.resume-dropdown__menu--right {
+  left: auto;
+  right: 0;
+}
+
+.resume-dropdown.is-open .resume-dropdown__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.resume-dropdown__item {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.resume-dropdown__item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.resume-dropdown__item:hover {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
 .hamburger {
   display: none;
   width: 42px;
@@ -2461,7 +2540,7 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
 
-  .nav-resume-btn span {
+  .nav-resume-btn .nav-resume-label {
     display: none;
   }
 
@@ -2496,7 +2575,12 @@ textarea.form-control {
     padding: 0 16px;
   }
 
+  .hero-cta .resume-dropdown--hero,
   .hero-cta .btn {
+    width: 100%;
+  }
+
+  .resume-dropdown--hero .resume-dropdown__menu {
     width: 100%;
   }
 

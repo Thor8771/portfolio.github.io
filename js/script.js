@@ -13,11 +13,12 @@ const PORTFOLIO_CONFIG = {
   // GitHub profile URL (from resume)
   githubProfileUrl: 'https://github.com/shubhamquantum',
 
-  // Preferred resume path (checks primary path, then root assets fallback)
+  // Preferred resume paths & preview image
   resumePaths: [
     'assets/resume/Shubham_Kushwaha_Resume.pdf',
     'assets/Shubham_Kushwaha_Resume.pdf'
   ],
+  resumePreviewImage: 'assets/resume/Shubham_Kushwaha_Resume.jpg',
 
   // EmailJS Public Configuration (safe for frontend; never put private/secret keys here)
   emailjs: {
@@ -981,11 +982,47 @@ function initModals() {
 }
 
 /* ==========================================================================
-   11. RESUME DOWNLOAD HANDLER
+   11. RESUME DROPDOWN, PREVIEW & DOWNLOAD HANDLER
    ========================================================================== */
 function initResumeDownload() {
-  const buttons = document.querySelectorAll('[data-resume-trigger]');
-  if (!buttons.length) return;
+  const dropdowns = Array.from(document.querySelectorAll('[data-resume-dropdown]'));
+  const previewButtons = document.querySelectorAll('[data-resume-preview]');
+  const downloadButtons = document.querySelectorAll('[data-resume-download]');
+
+  const closeAllDropdowns = () => {
+    dropdowns.forEach((dd) => {
+      dd.classList.remove('is-open');
+      const toggle = dd.querySelector('[data-resume-menu-toggle]');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  dropdowns.forEach((dd) => {
+    const toggle = dd.querySelector('[data-resume-menu-toggle]');
+    if (!toggle) return;
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('is-open');
+      closeAllDropdowns();
+      if (willOpen) {
+        dd.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-resume-dropdown]')) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+    }
+  });
 
   const triggerFileDownload = (path) => {
     const link = document.createElement('a');
@@ -996,6 +1033,21 @@ function initResumeDownload() {
     document.body.removeChild(link);
   };
 
+  const resolveResumePdf = async () => {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      for (const path of PORTFOLIO_CONFIG.resumePaths) {
+        try {
+          const response = await fetch(path, { method: 'HEAD' });
+          if (response.ok) return path;
+        } catch (_) {
+          // Continue checking next fallback path
+        }
+      }
+      return null;
+    }
+    return PORTFOLIO_CONFIG.resumePaths[0];
+  };
+
   const showMissingResumeGuide = () => {
     openModal(
       'Resume File Not Added Yet',
@@ -1004,38 +1056,44 @@ function initResumeDownload() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         <p style="margin-bottom:6px;"><strong>Ready for Your Official Resume PDF</strong></p>
         <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
-          To enable one-click downloads, place your PDF resume at <code>assets/resume/Shubham_Kushwaha_Resume.pdf</code> (or <code>assets/Shubham_Kushwaha_Resume.pdf</code>).
+          Place your PDF resume at <code>assets/resume/Shubham_Kushwaha_Resume.pdf</code>.
         </p>
       </div>
-      <p style="font-size:0.9rem; color:var(--text-muted);">
-        A placeholder PDF was intentionally not generated so recruiters only receive your authentic resume.
-      </p>
       `
     );
   };
 
-  buttons.forEach((btn) => {
+  downloadButtons.forEach((btn) => {
     btn.addEventListener('click', async () => {
-      // On HTTP/HTTPS, verify file existence before triggering download to prevent 404 downloads
-      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        for (const path of PORTFOLIO_CONFIG.resumePaths) {
-          try {
-            const response = await fetch(path, { method: 'HEAD' });
-            if (response.ok) {
-              triggerFileDownload(path);
-              showToast('Downloading Shubham_Kushwaha_Resume.pdf');
-              return;
-            }
-          } catch (_) {
-            // Continue checking next fallback path
-          }
-        }
-        showMissingResumeGuide();
+      closeAllDropdowns();
+      const pdfPath = await resolveResumePdf();
+      if (pdfPath) {
+        triggerFileDownload(pdfPath);
+        showToast('Downloading Shubham_Kushwaha_Resume.pdf');
       } else {
-        // When opened directly via file://, attempt download and remind user if missing
-        triggerFileDownload(PORTFOLIO_CONFIG.resumePaths[0]);
         showMissingResumeGuide();
       }
+    });
+  });
+
+  previewButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      closeAllDropdowns();
+      const pdfPath = (await resolveResumePdf()) || PORTFOLIO_CONFIG.resumePaths[0];
+      const previewImg = PORTFOLIO_CONFIG.resumePreviewImage;
+
+      openModal(
+        'Shubham Kushwaha — Resume',
+        `
+        <div class="modal-preview-box">
+          <img src="${escapeHtml(previewImg)}" alt="Shubham Kushwaha Resume Preview" style="max-height: 540px;" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="${escapeHtml(pdfPath)}" download="Shubham_Kushwaha_Resume.pdf" class="btn btn--primary btn--sm">Download Resume (PDF)</a>
+          <a href="${escapeHtml(pdfPath)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Open PDF in New Tab</a>
+        </div>
+        `
+      );
     });
   });
 }
