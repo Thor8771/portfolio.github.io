@@ -19,8 +19,8 @@
 
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
+  --text-muted: #a3b3c6;
+  --text-subtle: #94a3b8;
 
   --accent-primary: #22d3ee;
   --accent-secondary: #3b82f6;
@@ -74,7 +74,7 @@
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #475569;
-  --text-subtle: #64748b;
+  --text-subtle: #475569;
 
   --accent-primary: #0284c7;
   --accent-secondary: #2563eb;
@@ -150,8 +150,9 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2.5px solid var(--accent-primary);
   outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 /* Skip Link for Accessibility */
@@ -1759,7 +1760,7 @@ ol {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
@@ -2590,5 +2591,268 @@ textarea.form-control {
 
   .project-actions {
     flex-direction: column;
+  }
+
+  .skill-btn {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .tabs-nav {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.84rem;
+    padding: 9px 12px;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Upgraded Components (Hero Tagline, Working On, Languages, Tabs, Badges)
+   -------------------------------------------------------------------------- */
+.hero-tagline {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.8vw, 1.24rem);
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.working-on-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 28px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.working-on-strip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.languages-card {
+  padding: 22px 24px;
+}
+
+.languages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.language-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+}
+
+.language-item__name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.language-item__level {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Education & Learning Tabs */
+.tabs-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.is-active {
+  background: var(--accent-gradient);
+  color: #031320;
+}
+
+[data-theme="light"] .tab-btn.is-active {
+  color: #ffffff;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.project-status-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.project-status-tag--concept {
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+/* Form Honeypot Field (visually hidden from humans) */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Prevent horizontal overflow in CSS Grid items on 360px screens */
+.hero-content,
+.hero-visual,
+.about-story,
+.about-sidebar,
+.exp-card,
+.skill-group,
+.skill-inspector,
+.project-card,
+.cert-card,
+.contact-card,
+.contact-form-card {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   20. Print Stylesheet
+   -------------------------------------------------------------------------- */
+@media print {
+  * {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .bg-canvas,
+  .cursor-glow,
+  .site-header,
+  .mobile-nav-backdrop,
+  .back-to-top,
+  .modal-overlay,
+  .toast,
+  .hero-cta,
+  .project-filters,
+  .tabs-nav,
+  .skill-inspector__hint,
+  .contact-form-card,
+  .profile-sparkle,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+    padding: 0;
+  }
+
+  .section,
+  .hero {
+    padding: 18pt 0 !important;
+    min-height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .tab-panel[hidden] {
+    display: block !important;
+    margin-bottom: 18pt;
+  }
+
+  .glass-card,
+  .edu-card,
+  .exp-card,
+  .project-card,
+  .cert-card {
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .education-grid,
+  .projects-grid,
+  .certs-grid,
+  .skills-layout,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12pt !important;
+  }
+
+  .profile-frame {
+    max-width: 140pt !important;
+    border: 1px solid #cbd5e1 !important;
   }
 }

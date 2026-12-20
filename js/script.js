@@ -20,12 +20,8 @@ const PORTFOLIO_CONFIG = {
   ],
   resumePreviewImage: 'assets/resume/Shubham_Kushwaha_Resume.jpg',
 
-  // EmailJS Public Configuration (safe for frontend; never put private/secret keys here)
-  emailjs: {
-    serviceId: 'service_9u2hiwd',
-    templateId: 'template_y73md1v',
-    publicKey: 'yaxCe2diOknf2LTnz'
-  },
+  // Formspree Contact Form Endpoint (replace YOUR_FORMSPREE_FORM_ID with your Formspree form ID)
+  formspreeEndpoint: 'https://formspree.io/f/YOUR_FORMSPREE_FORM_ID',
 
   // Certificate Preview Data (all entries use JPG previewImage for 100% cross-browser compatibility)
   certificates: {
@@ -156,8 +152,8 @@ const SKILLS_DATA = {
   },
   'sql-data-handling': {
     title: 'SQL & Data Handling',
-    category: 'Data Management & Office Tools',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
       'Understanding relational tables, structured queries, filtering, and organizing tabular datasets cleanly.',
     usage:
@@ -183,6 +179,15 @@ const SKILLS_DATA = {
   },
 
   // SAP & ERP
+  'sap-data-entry': {
+    title: 'SAP Data Entry',
+    category: 'SAP & ERP',
+    level: 'Working Knowledge',
+    description:
+      'Executing accurate operational data entry, material movement logging, and transaction record checks in SAP.',
+    usage:
+      'Performed daily SAP data entry and record verification during tenure at Welspun Living Ltd.'
+  },
   'sap-s4hana': {
     title: 'SAP S/4HANA (Learning)',
     category: 'SAP & ERP',
@@ -195,20 +200,20 @@ const SKILLS_DATA = {
   'sap-mm': {
     title: 'SAP MM',
     category: 'SAP & ERP',
-    level: 'Basic Knowledge',
+    level: 'Learning',
     description:
       'Materials Management module fundamentals covering procurement, inventory records, and material movement tracking.',
     usage:
-      'Applied basic knowledge alongside hands-on inventory and material movement record handling.'
+      'Continuing to build depth in SAP S/4HANA MM alongside hands-on inventory and material movement record handling.'
   },
   'erp-systems': {
     title: 'ERP Systems',
-    category: 'SAP & ERP',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
       'Understanding how integrated enterprise software connects inventory, production, documentation, and compliance.',
     usage:
-      'Continuous learning focused on combining computer applications knowledge with practical ERP workflows.'
+      'Combining computer applications knowledge with practical ERP workflows.'
   },
   'excise-compliance': {
     title: 'Excise & Compliance Records',
@@ -229,38 +234,38 @@ const SKILLS_DATA = {
       'Maintained production, inventory, and material movement records in full-time operations.'
   },
 
-  // Programming & Analytics
+  // Familiar With (Programming, Web & Analytics)
   html5: {
     title: 'HTML5',
-    category: 'Programming & Analytics',
-    level: 'Working Knowledge',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
-      'Semantic markup, accessible document structure, forms, and SEO-friendly web page architecture.',
+      'Semantic markup, accessible document structure, forms, and clean web page architecture.',
     usage:
-      'Used in BCA web coursework and building clean, maintainable web interfaces.'
+      'Used in BCA web coursework and building static web interfaces.'
   },
   css3: {
     title: 'CSS3',
-    category: 'Programming & Analytics',
-    level: 'Working Knowledge',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
-      'Responsive layouts using Flexbox and CSS Grid, custom properties, transitions, and mobile-first media queries.',
+      'Responsive layouts using Flexbox and CSS Grid, custom properties, transitions, and media queries.',
     usage:
-      'Applied in designing modern, responsive layouts without relying on external CSS frameworks.'
+      'Applied in designing responsive web layouts.'
   },
   javascript: {
     title: 'JavaScript',
-    category: 'Programming & Analytics',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
-      'DOM manipulation, event handling, form validation, interactive UI state, and core ES6+ scripting.',
+      'DOM manipulation, event handling, form validation, interactive UI state, and core scripting.',
     usage:
-      'Used for interactive web components and exploring chatbot/frontend project concepts.'
+      'Used for interactive web components and internal web app prototypes.'
   },
   python: {
     title: 'Python',
-    category: 'Programming & Analytics',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
       'Core Python syntax, scripting, data handling with Pandas, and introductory machine learning workflows.',
     usage:
@@ -268,44 +273,44 @@ const SKILLS_DATA = {
   },
   java: {
     title: 'Java',
-    category: 'Programming & Analytics',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
-      'Object-oriented programming fundamentals, classes, control flow, and database-connected console/desktop applications.',
+      'Object-oriented programming fundamentals, classes, control flow, and database-connected applications.',
     usage:
       'Used in BCA coursework and the Banking Management System project.'
   },
   'power-bi': {
-    title: 'Power BI (Basics)',
-    category: 'Programming & Analytics',
-    level: 'Beginner',
+    title: 'Power BI',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
-      'Introductory business intelligence concepts including loading tables, basic visuals, and KPI dashboards.',
+      'Business intelligence fundamentals including loading tables, basic visuals, and KPI dashboards.',
     usage:
-      'Currently developing skills to complement Excel and SQL for MIS & data analytics.'
+      'Actively improving Power BI skills to complement Excel and SQL for MIS & reporting.'
   },
   sql: {
     title: 'SQL',
-    category: 'Programming & Analytics',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
       'Writing SELECT, INSERT, UPDATE, JOIN, and aggregation queries for relational database management.',
     usage:
-      'Applied in the Banking Management System project and ongoing analytics practice.'
+      'Applied in the Banking Management System project and ongoing MIS & analytics practice.'
   },
   'c-programming': {
     title: 'C Programming',
-    category: 'Programming & Analytics',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
       'Core procedural programming fundamentals including pointers, arrays, functions, and structured problem solving.',
     usage:
-      'Studied during BCA coursework as a foundation for system programming and logic building.'
+      'Studied during BCA coursework as a foundation for programming logic.'
   },
   'data-structures': {
     title: 'Data Structures',
-    category: 'Programming & Analytics',
-    level: 'Basic',
+    category: 'Familiar With',
+    level: 'Familiar With',
     description:
       'Understanding arrays, linked lists, stacks, queues, trees, and algorithmic problem solving.',
     usage:
@@ -435,6 +440,19 @@ const SKILLS_DATA = {
 };
 
 const PROJECTS_DATA = {
+  'inward-register': {
+    title: 'Inward Letter Register System (In Development)',
+    category: 'Office Systems',
+    image: 'assets/images/project-inward-register.jpg',
+    description:
+      'A LAN-based office administration application to scan, OCR, assign, track, and reply to inward letters with role-based login.',
+    highlights: [
+      'Digitizes incoming office correspondence with document scanning and OCR text extraction.',
+      'Supports role-based login, department assignment, status tracking, and reply logging.',
+      'Designed specifically for structured office record keeping over a local office network (LAN).'
+    ],
+    technologies: ['LAN Web App', 'OCR', 'Role-Based Login', 'Document Tracking', 'Database']
+  },
   insurance: {
     title: 'Insurance Cost Prediction Using Linear Regression',
     category: 'Data & ML',
@@ -462,17 +480,17 @@ const PROJECTS_DATA = {
     technologies: ['Java', 'SQL', 'Database Management']
   },
   chatbot: {
-    title: 'Lead Generation Chatbot',
+    title: 'Lead Generation Chatbot (Concept)',
     category: 'AI & Chatbot',
     image: 'assets/images/project-chatbot.jpg',
     description:
-      'A chatbot concept designed to interact with users and support lead collection and information gathering.',
+      'A conceptual chatbot workflow designed to interact with users and support lead collection and structured information gathering.',
     highlights: [
       'Conversational prompt flow for capturing visitor inquiries and contact details.',
       'Designed around structured information gathering and user engagement.',
-      'Implementation stack kept flexible (Python or JavaScript).'
+      'Conceptual prototype exploring automated inquiry capture.'
     ],
-    technologies: ['Python / JavaScript', 'AI Concepts', 'Chatbot Development']
+    technologies: ['Python / JavaScript', 'AI Concepts', 'Chatbot Design']
   }
 };
 
@@ -487,6 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initCounters();
   initSkillInspector();
+  initEducationTabs();
   initProjectFilters();
   initModals();
   initResumeDownload();
@@ -651,12 +670,11 @@ function initTypingEffect() {
   if (!target) return;
 
   const titles = [
-    'BCA Graduate',
-    'MIS & Data Management Professional',
-    'Data Entry & Documentation Specialist',
-    'SAP S/4HANA Learner',
-    'Aspiring Data Analyst',
-    'Java & Python Developer'
+    'MIS & Documentation Specialist',
+    'Computer Operator at NHAI',
+    'SAP Data Entry & Excel Reporting',
+    'Office Administration & Data Management',
+    'e-Office & SAP S/4HANA MM Learner'
   ];
 
   // Respect reduced-motion preference
@@ -810,8 +828,32 @@ function initSkillInspector() {
 }
 
 /* ==========================================================================
-   9. PROJECT CATEGORY FILTERING
+   9. EDUCATION & LEARNING TABS AND PROJECT FILTERING
    ========================================================================== */
+function initEducationTabs() {
+  const tabButtons = Array.from(document.querySelectorAll('[data-tab-btn]'));
+  const tabPanels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+
+  if (!tabButtons.length || !tabPanels.length) return;
+
+  const activateTab = (tabName) => {
+    tabButtons.forEach((btn) => {
+      const isActive = btn.dataset.tabBtn === tabName;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    tabPanels.forEach((panel) => {
+      const isMatch = panel.dataset.tabPanel === tabName;
+      panel.hidden = !isMatch;
+    });
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.tabBtn));
+  });
+}
+
 function initProjectFilters() {
   const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
   const projectCards = Array.from(document.querySelectorAll('.project-card'));
@@ -1111,7 +1153,7 @@ function initPlaceholders() {
 }
 
 /* ==========================================================================
-   13. CONTACT FORM WITH EMAILJS INTEGRATION
+   13. CONTACT FORM WITH FORMSPREE INTEGRATION & HONEYPOT PROTECTION
    ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -1128,14 +1170,22 @@ function initContactForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const fullName = form.from_name.value.trim();
-    const email = form.reply_to.value.trim();
+    // Spam check via hidden honeypot field
+    const honeypot = form.querySelector('input[name="_gotcha"]');
+    if (honeypot && honeypot.value.trim() !== '') {
+      form.reset();
+      setStatus('success', 'Thank you! Your message has been received.');
+      return;
+    }
+
+    const fullName = form.name.value.trim();
+    const email = form.email.value.trim();
     const subject = form.subject.value.trim();
     const message = form.message.value.trim();
 
     // Basic validation
     if (!fullName || !email || !subject || !message) {
-      setStatus('error', 'Please fill in all fields before sending your message.');
+      setStatus('error', 'Please fill in all required fields before sending your message.');
       return;
     }
 
@@ -1145,20 +1195,12 @@ function initContactForm() {
       return;
     }
 
-    const { serviceId, templateId, publicKey } = PORTFOLIO_CONFIG.emailjs;
-    const isPlaceholderConfig =
-      !serviceId ||
-      !templateId ||
-      !publicKey ||
-      serviceId.startsWith('YOUR_') ||
-      templateId.startsWith('YOUR_') ||
-      publicKey.startsWith('YOUR_');
-
-    if (isPlaceholderConfig) {
+    const endpoint = PORTFOLIO_CONFIG.formspreeEndpoint || form.getAttribute('action') || '';
+    if (!endpoint || endpoint.includes('YOUR_FORMSPREE_FORM_ID')) {
       const mailtoHref = `mailto:shubhamsumahi2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${fullName} (${email})\n\n${message}`)}`;
       setStatus(
         'info',
-        `EmailJS placeholders are not configured yet (see <code>README.md</code>). You can still <a href="${mailtoHref}" style="text-decoration:underline; font-weight:600;">send this message via your email app</a>.`
+        `Form endpoint is not configured yet (replace <code>YOUR_FORMSPREE_FORM_ID</code> in <code>index.html</code> and <code>js/script.js</code>). Meanwhile, you can <a href="${mailtoHref}" style="text-decoration:underline; font-weight:600;">send this message via your email app</a>.`
       );
       return;
     }
@@ -1168,28 +1210,20 @@ function initContactForm() {
     if (btnTextSpan) btnTextSpan.textContent = 'Sending...';
 
     try {
-      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      const formData = new FormData(form);
+      const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          template_params: {
-            from_name: fullName,
-            name: fullName,
-            reply_to: email,
-            email,
-            subject,
-            title: subject,
-            message
-          }
-        })
+        headers: { Accept: 'application/json' },
+        body: formData
       });
 
       if (!response.ok) {
-        const errorDetail = (await response.text()).trim();
-        throw new Error(errorDetail ? `${response.status}: ${errorDetail}` : `HTTP ${response.status}`);
+        const errData = await response.json().catch(() => ({}));
+        const detail =
+          errData && Array.isArray(errData.errors)
+            ? errData.errors.map((item) => item.message).join(', ')
+            : `HTTP ${response.status}`;
+        throw new Error(detail);
       }
 
       form.reset();
@@ -1200,7 +1234,7 @@ function initContactForm() {
       const mailtoHref = `mailto:shubhamsumahi2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${fullName} (${email})\n\n${message}`)}`;
       setStatus(
         'error',
-        `Unable to send message right now (${reason}). Please try again later or <a href="${mailtoHref}" style="text-decoration:underline; font-weight:600;">email directly at shubhamsumahi2004@gmail.com</a>.`
+        `Unable to send message right now (${reason}). Please try again later or <a href="${mailtoHref}" style="text-decoration:underline; font-weight:600;">email shubhamsumahi2004@gmail.com</a>.`
       );
     } finally {
       submitBtn.disabled = false;
